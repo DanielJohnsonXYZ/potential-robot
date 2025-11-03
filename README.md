@@ -5,6 +5,8 @@ An AI-powered diary analysis tool that uses Claude AI to extract meaningful insi
 ## Features
 
 - 📝 Clean, intuitive web interface for diary entry input
+- 📤 File upload support for batch analysis of multiple entries
+- 🔄 Analyze patterns and trends across time
 - 🤖 Claude AI integration for intelligent analysis
 - 💡 Insights on emotional patterns, themes, and personal growth
 - 🎨 Beautiful, responsive design with dark mode support
@@ -45,9 +47,18 @@ npm run dev
 
 ## Usage
 
+### Single Entry Analysis
 1. Paste or type your diary entry into the text area
-2. Click "Analyze Entry"
+2. Click "Analyze Entries"
 3. View AI-generated insights about your entry
+
+### Batch Analysis (Multiple Entries)
+1. **Upload a file**: Click the upload area and select a text file containing multiple diary entries
+2. **Or paste multiple entries**: Separate entries by dates (e.g., "Jan 1, 2024") or blank lines
+3. Click "Analyze Entries"
+4. View insights about patterns, trends, and evolution across time
+
+**Tip**: For best results with multiple entries, organize them chronologically and include dates.
 
 ## API Endpoints
 

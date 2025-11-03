@@ -25,21 +25,30 @@ export async function POST(request: NextRequest) {
 
     const message = await anthropic.messages.create({
       model: 'claude-3-5-sonnet-20241022',
-      max_tokens: 1024,
+      max_tokens: 2048,
       messages: [
         {
           role: 'user',
-          content: `You are a thoughtful diary analyst. Analyze the following diary entry and provide insights about:
+          content: `You are a thoughtful diary analyst. Analyze the following diary text and provide comprehensive insights.
+
+If this contains MULTIPLE diary entries across different dates/times:
+- Identify patterns and trends across time
+- Note how emotions, thoughts, or situations evolve
+- Highlight recurring themes, people, or concerns
+- Observe personal growth or changes in perspective
+- Point out any cycles or patterns in mood or behavior
+
+If this is a SINGLE entry:
 - Emotional patterns and mood
 - Key themes and concerns
 - Personal growth opportunities
 - Patterns in thinking or behavior
 - Constructive reflections
 
-Diary Entry:
-${diaryText}
+Provide your analysis in a warm, supportive tone. Be specific and reference concrete examples from the entries when possible.
 
-Provide your analysis in a warm, supportive tone.`,
+Diary Text:
+${diaryText}`,
         },
       ],
     });

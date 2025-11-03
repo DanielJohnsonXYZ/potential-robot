@@ -7,10 +7,27 @@ export default function Home() {
   const [insights, setInsights] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [fileName, setFileName] = useState('');
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setFileName(file.name);
+    setError('');
+
+    try {
+      const text = await file.text();
+      setDiaryText(text);
+    } catch (err) {
+      setError('Failed to read file');
+      setFileName('');
+    }
+  };
 
   const analyzeEntry = async () => {
     if (!diaryText.trim()) {
-      setError('Please enter some diary text');
+      setError('Please enter diary text or upload a file');
       return;
     }
 
@@ -49,21 +66,69 @@ export default function Home() {
             Diary Insights
           </h1>
           <p className="text-gray-600 dark:text-gray-300 mb-8">
-            Upload your diary entry and get AI-powered insights from Claude
+            Upload your diary entries and get AI-powered insights from Claude
           </p>
 
           <div className="space-y-6">
+            {/* File Upload */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Upload Diary File
+              </label>
+              <div className="flex items-center justify-center w-full">
+                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:border-gray-600">
+                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                    <svg className="w-8 h-8 mb-2 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <p className="mb-1 text-sm text-gray-500 dark:text-gray-400">
+                      {fileName ? (
+                        <span className="font-semibold">{fileName}</span>
+                      ) : (
+                        <>
+                          <span className="font-semibold">Click to upload</span> or drag and drop
+                        </>
+                      )}
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      TXT, MD, or any text file
+                    </p>
+                  </div>
+                  <input
+                    type="file"
+                    className="hidden"
+                    accept=".txt,.md,.doc,.docx,text/*"
+                    onChange={handleFileUpload}
+                  />
+                </label>
+              </div>
+            </div>
+
+            {/* Divider */}
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300 dark:border-gray-600"></div>
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-white dark:bg-gray-800 text-gray-500">OR</span>
+              </div>
+            </div>
+
+            {/* Text Input */}
             <div>
               <label htmlFor="diary" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Your Diary Entry
+                Paste Your Diary Entries
               </label>
               <textarea
                 id="diary"
                 value={diaryText}
                 onChange={(e) => setDiaryText(e.target.value)}
                 className="w-full h-64 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white resize-none"
-                placeholder="Paste your diary entry here..."
+                placeholder="Paste multiple diary entries here... Separate entries by date or blank lines."
               />
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                For best results with multiple entries, separate them by date (e.g., "Jan 1, 2024")
+              </p>
             </div>
 
             {error && (
@@ -77,7 +142,7 @@ export default function Home() {
               disabled={loading}
               className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:cursor-not-allowed"
             >
-              {loading ? 'Analyzing...' : 'Analyze Entry'}
+              {loading ? 'Analyzing...' : 'Analyze Entries'}
             </button>
 
             {insights && (
