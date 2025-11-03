@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Diary Insights Analyzer
+
+An AI-powered diary analysis tool that uses Claude AI to extract meaningful insights from your diary entries.
+
+## Features
+
+- 📝 Clean, intuitive web interface for diary entry input
+- 🤖 Claude AI integration for intelligent analysis
+- 💡 Insights on emotional patterns, themes, and personal growth
+- 🎨 Beautiful, responsive design with dark mode support
+- ⚡ Fast API responses
+- 🔒 Private and secure - runs on your own deployment
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- An Anthropic API key ([get one here](https://console.anthropic.com/))
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd diary-analyser
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Create a `.env.local` file and add your Anthropic API key:
+```bash
+ANTHROPIC_API_KEY=your_api_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Run the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-To learn more about Next.js, take a look at the following resources:
+## Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Paste or type your diary entry into the text area
+2. Click "Analyze Entry"
+3. View AI-generated insights about your entry
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Endpoints
 
-## Deploy on Vercel
+### POST /api/analyze
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Analyzes a diary entry and returns insights.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Request Body:**
+```json
+{
+  "diaryText": "Your diary entry text here..."
+}
+```
+
+**Response:**
+```json
+{
+  "insights": "Analysis and insights from Claude AI..."
+}
+```
+
+**Error Response:**
+```json
+{
+  "error": "Error message"
+}
+```
+
+## Deployment to Vercel
+
+### One-Click Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=<your-repo-url>)
+
+### Manual Deployment
+
+1. Push your code to GitHub
+
+2. Go to [Vercel](https://vercel.com) and sign in
+
+3. Click "New Project" and import your GitHub repository
+
+4. Add environment variable:
+   - Key: `ANTHROPIC_API_KEY`
+   - Value: Your Anthropic API key
+
+5. Click "Deploy"
+
+Your app will be live at `https://your-project.vercel.app`
+
+## Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `ANTHROPIC_API_KEY` | Your Anthropic API key | Yes |
+
+## Tech Stack
+
+- **Framework**: Next.js 16 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **AI**: Anthropic Claude API
+- **Deployment**: Vercel
+
+## Development
+
+```bash
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# Lint code
+npm run lint
+```
+
+## License
+
+MIT
+
+## Support
+
+For issues or questions, please open an issue on GitHub.
